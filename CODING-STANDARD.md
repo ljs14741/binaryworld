@@ -31,7 +31,7 @@ com.example.{사이트}
 ├── repository/   DB 읽고 쓰기 (JPA)
 ├── entity/       DB 테이블과 1:1 + 테이블 칸에 저장되는 enum
 ├── dto/          화면·API 로 오가는 데이터 (record)
-├── config/       Spring 설정·필터·보안 (@Configuration 등)
+├── config/       Spring 설정·필터·보안, 로그인·세션·쿠키 도우미
 └── {사이트}Application.java
 ```
 
@@ -42,6 +42,7 @@ com.example.{사이트}
 
 **예외 — 큰 기능은 계층 안에 하위 폴더**: 한 기능이 서비스 5개를 넘으면 `service/{기능}/` 으로 묶음. 이미 있는 좋은 예: game `service/smash/` (9개)
 **`common/`·`util/`·`support/` 같은 "아무거나 서랍" 폴더는 만들지 않음.** 설정이면 `config/`, 일이면 `service/`
+**DB 에 저장 안 되는 값 목록(enum·record)** 은 `entity/` 가 아니라 쓰는 쪽(`service/`)에 둠. `@ControllerAdvice` 는 `controller/`
 
 ### 2.2 계층마다 할 일
 
