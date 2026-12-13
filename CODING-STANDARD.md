@@ -76,9 +76,15 @@ com.example.{사이트}
 5. **MyBatis 는 쓰지 않음** (지금 0건. 두 가지를 같이 배우게 만들 이유 없음)
 
 DB 모양 바꾸기:
-- 테이블·칸 변경은 `src/main/resources/db/` 에 SQL 파일로 남기고 손으로 실행: `2026-12-13_vote_add_deadline.sql`
-- **운영에서 `ddl-auto: update` 금지** (새 사이트는 `validate`). 기존 6개 사이트는 정리 5단계에서 바꿈
-- 앱이 켜질 때 ALTER TABLE 하는 코드(map `MapSchemaPatch` 류) 금지
+- 자바 7개 사이트 모두 **`ddl-auto: validate`** (앱이 켜질 때 엔티티와 테이블을 비교만 함. 다르면 **앱이 안 켜짐 = 사이트 다운**). `update`·`create` 는 운영에서 금지
+- 테이블·칸 변경 순서
+  1. `src/main/resources/db/{날짜}_{내용}.sql` 로 SQL 을 남김: `2026-12-13_vote_add_deadline.sql`
+  2. 엔티티를 그 SQL 에 맞게 고침
+  3. **배포 전에** 운영 DB 에 SQL 을 손으로 실행 (새 칸은 NULL 허용 또는 기본값으로 → 옛 코드도 계속 돎)
+  4. 배포
+- 공용 테이블(bitcoin `Guestbook`·`daily_visitors`·`total_visitors`)은 6개 사이트 엔티티를 같은 커밋 메시지로 같이 고침
+- 앱이 켜질 때 ALTER TABLE 하는 코드(옛 map `MapSchemaPatch` 류) 금지
+- 테스트는 운영 DB 에 붙지 않음: `src/test/resources/application.yml` 이 H2 메모리 DB 를 씀 (`@SpringBootTest` 가 켜지는지만 봄)
 
 ### 2.5 이름
 
