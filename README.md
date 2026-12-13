@@ -26,6 +26,7 @@ master 에 push → Jenkins `binaryworld-main` 잡이 `./gradlew clean build -x 
 | **공용 오류 화면** | `binaryworld.kr/common/error*` | `static/common/error*.css`·`error.js` · `templates/error/` |
 
 ## 알아 둘 것
+- DB 설정은 `ddl-auto: validate`: 엔티티와 테이블이 다르면 **앱이 안 켜짐**. 테이블·칸을 바꾸려면 `src/main/resources/db/{날짜}_{내용}.sql` 을 만들어 **배포 전에 DB 에 먼저 실행** (코딩 표준 2.4)
 - `static/common/` 의 header·footer·legal·guestbook **CSS 는 Tailwind 로 만든 결과물**. 직접 고치지 말고 `src/main/tailwind/*.css` 를 고친 뒤 `npm run build:common`
 - `static/common/` 을 바꾸면 **모든 서브도메인 화면이 같이 바뀜**. 사이트 앞 Cloudflare 가 CSS·JS 를 4시간 캐시하니 배포 직후엔 예전 파일이 섞여 보일 수 있음
 - 방명록은 binaryworld·game·vote·food·quiz·face 6곳이 bitcoin DB 의 `Guestbook`(대문자) 테이블 하나를 같이 씀. 방명록·방문자 자바 클래스는 6곳에 같은 내용으로 복사돼 있어 **고칠 때 6곳을 같이 고침**. 예전 평문 비밀번호를 해시로 바꾸는 일은 이 저장소만 함
