@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<!--/*
+  메인 사이트 페이지 <head> 공용 조각. 광고·GA·폰트·공용 CSS 를 여기 한 곳에서 고침
+  페이지마다 다른 제목·설명·og 태그·파비콘은 각 페이지에 그대로 둠
+  쓰는 순서: commonCss → (페이지 전용 CSS) → homeCss → (페이지 전용 스크립트) → adsense → ga
+    <th:block th:replace="~{fragments/head :: commonCss}"/>
+  infra 는 광고 없이 ga 만 씀
+*/-->
+
+<th:block th:fragment="commonCss">
+  <link id="bw-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" th:href="@{/common/header.css}">
+  <link rel="stylesheet" th:href="@{/common/footer.css}">
+</th:block>
+
+<th:block th:fragment="homeCss">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <link id="theme-style" rel="stylesheet" th:href="@{/css/home-light.css}">
+</th:block>
+
+<th:block th:fragment="adsense">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6890085609044109"
+          crossorigin="anonymous"></script>
+</th:block>
+
+<th:block th:fragment="ga">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TSFJBQ41N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // 로컬 확인할 땐 집계 안 함
+    if (/(^|\.)binaryworld\.kr$/.test(location.hostname)) {
+      gtag('js', new Date());
+      gtag('config', 'G-0TSFJBQ41N');
+    }
+  </script>
+</th:block>
+
+</head>
+</html>

@@ -10,22 +10,10 @@
     <link rel="icon" href="/img/favicon/favicon.ico" type="image/x-icon">
     <meta name="theme-color" content="#0a0c10">
 
-    <link id="bw-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" th:href="@{/common/header.css}">
-    <link rel="stylesheet" th:href="@{/common/footer.css}">
-    <link rel="stylesheet" th:href="@{/css/home.css}">
-    <link id="theme-style" rel="stylesheet" th:href="@{/css/home-light.css}" />
+    <th:block th:replace="~{fragments/head :: commonCss}"/>
+    <th:block th:replace="~{fragments/head :: homeCss}"/>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TSFJBQ41N"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        // 로컬 확인할 땐 집계 안 함
-        if (/(^|\.)binaryworld\.kr$/.test(location.hostname)) {
-          gtag('js', new Date());
-          gtag('config', 'G-0TSFJBQ41N');
-        }
-    </script>
+    <th:block th:replace="~{fragments/head :: ga}"/>
 </head>
 <body class="bw-site">
 <header id="global-header" aria-label="Binary World 공통 메뉴"></header>
